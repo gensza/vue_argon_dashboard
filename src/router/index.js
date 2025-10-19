@@ -18,11 +18,13 @@ const routes = [
     path: "/dashboard-default",
     name: "Dashboard",
     component: Dashboard,
+    meta: { requiresAuth: true } // 👈 requires login
   },
   {
     path: "/tables",
     name: "Tables",
     component: Tables,
+    meta: { requiresAuth: true }
   },
   {
     path: "/billing",
@@ -48,6 +50,7 @@ const routes = [
     path: "/signin",
     name: "Signin",
     component: Signin,
+    meta: { guestOnly: true } // 👈 only for non-logged users
   },
   {
     path: "/signup",
@@ -61,5 +64,22 @@ const router = createRouter({
   routes,
   linkActiveClass: "active",
 });
+
+// Global navigation guard
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+
+  // If route requires auth and no token → redirect to login
+  if (to.meta.requiresAuth && !token) {
+    return next('/signin')
+  }
+
+  // If route is guest-only (like login) and already logged in → redirect to dashboard
+  if (to.meta.guestOnly && token) {
+    return next('/dashboard-default')
+  }
+
+  next()
+})
 
 export default router;
