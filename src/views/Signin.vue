@@ -9,6 +9,7 @@ import { ref } from 'vue'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
 const body = document.getElementsByTagName("body")[0];
+const apiUrl = process.env.VUE_APP_API_BASE_URL
 
 const store = useStore();
 onBeforeMount(() => {
@@ -44,13 +45,8 @@ async function handleLogin() {
     formData.append('app', '1')
 
     const response = await axios.post(
-      'http://localhost:8080/inms-api/v1/nominal-new/login/v2',
+      `${apiUrl}/login/v2`,
       formData,
-      {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        }
-      }
     )
 
     // Handle success

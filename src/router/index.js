@@ -7,6 +7,7 @@ import RTL from "../views/Rtl.vue";
 import Profile from "../views/Profile.vue";
 import Signup from "../views/Signup.vue";
 import Signin from "../views/Signin.vue";
+import Users from "../views/main/Users.vue";
 
 const routes = [
   {
@@ -57,6 +58,12 @@ const routes = [
     name: "Signup",
     component: Signup,
   },
+  {
+    path: "/users",
+    name: "Users",
+    component: Users,
+    meta: { requiresAuth: true }
+  }
 ];
 
 const router = createRouter({
