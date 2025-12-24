@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import UsersTable from '../components/main/UsersTable.vue'
+import UsersAdd from '../components/main/UsersAdd.vue'
 import axios from 'axios'
 
 const apiUrl = process.env.VUE_APP_API_BASE_URL
@@ -60,6 +61,10 @@ function handleSearchData(newSearch) {
     fetchUsers()
 }
 
+function handleRefreshData() {
+    fetchUsers()
+}
+
 onMounted(fetchUsers)
 </script>
 
@@ -79,6 +84,10 @@ onMounted(fetchUsers)
         </div>
 
         <div v-else class="card-body px-0 pt-0 pb-2">
+            <div class="px-4">
+                <UsersAdd @refreshData="handleRefreshData" />
+            </div>
+
             <!-- Error message -->
             <div class="table-responsive p-0">
 
